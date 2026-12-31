@@ -8,4 +8,5 @@ public interface ChatAwardsRepositoryExtension {
     List<AwardScore> weeklyLeaderboard();
     List<AwardScore> monthlyLeaderboard();
     List<AwardScore> overallLeaderboard();
+    List<AwardScore> yearlyLeaderboard();
 }
