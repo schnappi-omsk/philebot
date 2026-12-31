@@ -46,6 +46,11 @@ public class ChatAwardsRepositoryExtensionImpl implements ChatAwardsRepositoryEx
         return leaderboardFrom(LocalDate.EPOCH);
     }
 
+    @Override
+    public List<AwardScore> yearlyLeaderboard() {
+        return leaderboardFrom(LocalDate.now().with(TemporalAdjusters.firstDayOfYear()));
+    }
+
     private List<AwardScore> leaderboardFrom(final LocalDate startDate) {
         Query query = entityManager.createNativeQuery(LEADERBOARD_SQL);
         query.setParameter("startDate", startDate);
